@@ -1,0 +1,17 @@
+flowchart LR
+    subgraph Client1["1. Client device (data ingestion & protection)"]
+        A[Accumulated raw local data<br/>Stored unencrypted on-device] --> B[Client-side transformation<br/>Anonymize / encrypt / obfuscate]
+    end
+
+    subgraph Server["2. Server infrastructure (full retraining)"]
+        B -->|New protected payload| C[Retrain base neural network<br/>On all accumulated protected data]
+        C --> D[Convert checkpoint to updatable<br/>.mlpackage / .mlmodel]
+    end
+
+    subgraph Client2["3. Client device (re-personalization)"]
+        D -->|Updated base weights| E[On-device re-personalization<br/>Core ML / MLUpdateTask]
+        A -->|All local raw data| E
+        E --> F[Personalized predictions]
+    end
+
+    F -.->|New user interactions / data| A
