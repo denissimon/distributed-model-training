@@ -124,8 +124,9 @@ The repository is organized into four components covering the full end-to-end li
 ```text
 ├── 1. macOS app/       # macOS CLI app for base model training & weight export
 ├── 2. Colab/           # Jupyter notebook for protobuf graph reconstruction & updatable layer setup
-├── 3. iOS app/         # iOS app demonstrating on-device fine-tuning & live inference
-└── 4. CloudApp/CF/     # Cloud Functions backend for personalized model backup & recovery by ID
+├── 3. iOS app/         # iOS client app for on-device fine-tuning & inference
+├── 4. CloudApp/CF/     # Cloud Functions backend for personalized model backup & recovery by ID
+└── assets/             # Architecture diagrams (SVG & Mermaid source) and prototype screenshots
 ```
 
 ## Comparison with classical Federated Learning
