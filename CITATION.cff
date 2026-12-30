@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Hybrid Collaborative Training with On-Device Personalization for Sensitive Domains"
+message: "If you use this project or its methodology, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Simon
+    given-names: Denis
+    orcid: https://orcid.org/0009-0008-0886-7991
+repository-code: https://github.com/denissimon/hybrid-collab-ml
+abstract: >-
+  A lightweight, practical alternative to classical Federated Learning (FL) 
+  for privacy-sensitive domains such as healthcare and finance. This hybrid
+  collaborative architecture combines centralized server-side training on
+  protected (anonymized or encrypted) data with on-device personalization.
+  keywords:
+  - collaborative training
+  - federated learning
+  - on-device ml
+  - on-device training
+  - on-device personalization
+  - online learning
+  - privacy-preserving ml
+  - transfer learning
+  - neural networks
+  - healthcare
+  - medtech
+  - fintech
+  - coreml
+  - swift
+license: MIT
+version: 1.0.0
+date-released: 2020-06-25
