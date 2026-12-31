@@ -8,9 +8,11 @@ The implementation process is structured so that only one `Swift` programming la
 
 <img src="Images/iOS-app-screenshot.png" alt="iOS app screenshot" width="680" />
 
-In addition, saving and restoring personal ML models (as a `.mlmodel` file) was implemented. This is particularly useful when the user reinstalls the app or changes the device.
+In addition, the project implements saving and restoring personal ML models (as a `.mlmodel` file), indexed by model ID. This is particularly useful when the user reinstalls the app or changes the device.
 
 Neural network architecture:
+
+The network combines 11 continuous numerical features with 2 categorical embedding layers (`2 → 2` and `9 → 5`), followed by three dense layers (`18 → 64 → 32 → 1`). During model reconstruction, the pre-trained weights of `embedding1` and `embedding2` are transplanted from the server checkpoint via `protobuf`, while `dense1`, `dense2`, and `dense3` are re-initialized and marked as `updatable: true` for local retraining on the client device.
 
 ```swift
 struct RegressionModel: Module {
@@ -44,6 +46,17 @@ let epochCount = 500
 let batchSize = 32
 let numberOfBatch = Int(ceil(Double(numTrainRecords) / Double(batchSize)))
 let shuffle = true
+```
+
+***
+
+Repository structure:
+
+```text
+├── 1. macOS app/       # macOS CLI app for foundation model training & weight export
+├── 2. Colab/           # Jupyter notebook for protobuf graph reconstruction & updatable layer setup
+├── 3. iOS app/         # iOS client app for on-device retraining & inference
+└── 4. CloudApp/CF/     # Cloud Functions backend for personalized model backup & recovery
 ```
 
 ***
